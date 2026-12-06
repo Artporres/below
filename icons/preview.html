@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Below — iconos en la pantalla de inicio</title>
+<!--
+  Herramienta de desarrollo, no forma parte de la app: no está enlazada desde
+  ningún sitio ni la cachea el service worker. Muestra cada icono bajo la
+  máscara que le aplica cada sistema, que es lo único que de verdad se ve en
+  una pantalla de inicio. Puedes borrar este fichero sin que nada se rompa.
+-->
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+  body { margin: 0; padding: 30px 24px 40px; background: var(--abyss); }
+  h1 { font-size: var(--fs-h2); margin: 0 0 4px; }
+  .lead { color: var(--text-dim); font-size: var(--fs-body); margin: 0 0 28px; max-width: 54ch; }
+  h2 { font-size: var(--fs-overline); letter-spacing: var(--ls-overline);
+       text-transform: uppercase; color: var(--text-faint); margin: 0 0 14px; }
+  .plate { background: linear-gradient(160deg, #12314f, #0a1b2e 60%, #071020);
+           border: 1px solid var(--line); border-radius: var(--r-lg);
+           padding: 26px 24px 20px; margin-bottom: 26px; }
+  .row { display: flex; flex-wrap: wrap; gap: 30px; }
+  .app { width: 104px; text-align: center; }
+  .shot { width: 104px; height: 104px; display: block; object-fit: cover; background: none;
+          box-shadow: 0 10px 22px -8px rgba(0,0,0,.75); }
+  /* iOS aplica su propia esquina continua (~22,4% del lado) a la imagen que le des. */
+  .ios  { border-radius: 23px; }
+  .circ { border-radius: 50%; }
+  .sq   { border-radius: 30%; }
+  .name { margin-top: 9px; font-size: var(--fs-body); font-weight: 500; color: #fff;
+          text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  .cap  { margin-top: 4px; font-size: var(--fs-overline); color: var(--text-faint); line-height: 1.4; }
+  .warn { color: var(--sun); }
+</style>
+</head>
+<body>
+<h1>Iconos de Below</h1>
+<p class="lead">Lo que se ve en una pantalla de inicio no es el PNG: es el PNG
+recortado por la máscara del sistema. Estas son las máscaras reales.</p>
+
+<h2>iOS · añadir a pantalla de inicio</h2>
+<div class="plate"><div class="row">
+  <div class="app"><img class="shot ios" src="icon-180.png" alt="">
+    <div class="name">Below</div><div class="cap">apple-touch-icon<br>180×180</div></div>
+  <div class="app"><img class="shot ios" src="icon-512.png" alt="">
+    <div class="name">Below</div><div class="cap">icon-512<br>reserva</div></div>
+</div></div>
+
+<h2>Android · máscaras del launcher</h2>
+<div class="plate"><div class="row">
+  <div class="app"><img class="shot circ" src="icon-maskable-512.png" alt="">
+    <div class="name">Below</div><div class="cap">maskable<br>círculo (Pixel)</div></div>
+  <div class="app"><img class="shot sq" src="icon-maskable-512.png" alt="">
+    <div class="name">Below</div><div class="cap">maskable<br>squircle (Samsung)</div></div>
+  <div class="app"><img class="shot circ" src="icon-512.png" alt="">
+    <div class="name">Below</div><div class="cap warn">sin maskable:<br>así se recortaría</div></div>
+</div></div>
+<h2>Antes y después</h2>
+<p class="lead">El icono que se envió es la variante B: fondo grafito, marca
+naranja, ola aqua — los dos papeles de acento de la app, condensados. A la
+izquierda queda el azul marino anterior, para comparar bajo la misma máscara.</p>
+<div class="plate"><div class="row">
+  <div class="app"><svg class="shot ios" viewBox="0 0 512 512" role="img" aria-label="Icono azul marino anterior">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#153d69"/><stop offset="0.55" stop-color="#0a1f3a"/><stop offset="1" stop-color="#040c18"/>
+    </linearGradient>
+    <linearGradient id="mkA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4af0da"/><stop offset="1" stop-color="#12a192"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" fill="url(#bgA)"/>
+  <circle cx="256" cy="232" r="132" fill="none" stroke="url(#mkA)" stroke-width="22"/>
+  <rect x="243" y="127" width="26" height="176" rx="13" fill="url(#mkA)"/>
+  <path d="M 199 237 L 256 294 L 313 237" fill="none" stroke="url(#mkA)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 88 408 C 116 384 144 384 172 408 C 200 432 228 432 256 408 C 284 384 312 384 340 408 C 368 432 396 432 424 408"
+        fill="none" stroke="#4aa8ff" stroke-width="20" stroke-linecap="round" opacity="0.85"/>
+</svg><div class="name">Below</div>
+    <div class="cap warn">antes · azul marino<br>ya no se envía</div></div>
+  <div class="app"><img class="shot ios" src="icon-512.png" alt="">
+    <div class="name">Below</div>
+    <div class="cap">ahora · grafito,<br>flecha naranja</div></div>
+</div></div>
+
+<h2>Peso de los ficheros</h2>
+<p class="lead">El degradado del fondo es vertical, no diagonal. Un degradado
+inclinado da a cada fila de píxeles un valor distinto, que PNG no sabe predecir:
+el mismo dibujo pesaba 208 KB en diagonal y 70 KB en vertical, y a 60–180 px en
+una pantalla de inicio la inclinación no se veía. Los cuatro PNG suman 165 KB,
+frente a los 525 KB de la tanda anterior. Se generan desde
+<code>icon.svg</code> con el codificador PNG del propio navegador; en esta
+máquina no hay ningún optimizador de imágenes instalado.</p>
+
+</body>
+</html>

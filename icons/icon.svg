@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<!-- Below. Graphite ground, signal-orange descent mark, aqua waterline:
+     the same two accent roles the app uses, orange for the mark and aqua
+     for the water. The arrow shaft is a <rect> rather than a vertical
+     <path> because some macOS rasterisers drop a zero-width path box. -->
+<defs>
+<!-- Vertical, not diagonal. A tilted gradient gives every pixel row a
+     different value, which PNG cannot predict: the same artwork weighs
+     208 KB diagonal and 70 KB vertical, and at 60-180px on a home screen
+     the tilt was not visible. It also matches the app's own top fade. -->
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#2b3747"/><stop offset="0.55" stop-color="#141b24"/><stop offset="1" stop-color="#090c10"/>
+</linearGradient>
+<linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ff8a5e"/><stop offset="1" stop-color="#e04f1d"/>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="232.0" r="132.0" fill="none" stroke="url(#mark)" stroke-width="22.0"/>
+<rect x="243.0" y="127.0" width="26.0" height="176.0" rx="13.0" fill="url(#mark)"/>
+<path d="M 199.0 237.0 L 256 294.0 L 313.0 237.0" fill="none" stroke="url(#mark)" stroke-width="26.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 88.0 408.0 C 116.0 384.0 144.0 384.0 172.0 408.0 C 200.0 432.0 228.0 432.0 256.0 408.0 C 284.0 384.0 312.0 384.0 340.0 408.0 C 368.0 432.0 396.0 432.0 424.0 408.0" fill="none" stroke="#2fd9c5" stroke-width="20.0" stroke-linecap="round" opacity="0.9"/>
+</svg>
