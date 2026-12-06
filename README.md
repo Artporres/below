@@ -4,6 +4,9 @@ A personal scuba diving logbook, built as an offline-first Progressive Web App.
 No backend, no account, no dependencies — plain HTML, CSS and ES modules, with
 everything stored in IndexedDB on the device.
 
+**Live: <https://artporres.github.io/below/>** — open it on a phone and use
+"Add to home screen"; after the first load it runs with no network.
+
 ## Running it
 
 Any static file server will do. The service worker needs `http://localhost`
